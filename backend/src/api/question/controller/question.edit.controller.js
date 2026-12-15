@@ -29,6 +29,10 @@ export const updateQuestionController = async (req, res, next) => {
   }
 };
 
+
+/** Handle DELETE /api/questions/:questionHash;
+ *  responds with the deleted question's hash.
+*/
 export const deleteQuestionController = async (req, res, next) => {
   try {
     const data = await deleteQuestionService({

@@ -1,9 +1,27 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, LogOut, Sparkles } from 'lucide-react';
 import { getUserInitials, resolveAvatarUrl } from '../../lib/avatar';
 import styles from './Navbar.module.css';
 import Notifications from "../Notifications/Notifications.jsx";
+
+const SEARCH_HISTORY_STORAGE_KEY = 'evangadi-search-history';
+const MAX_SEARCH_HISTORY_ITEMS = 10;
+
+function getStoredSearchHistory() {
+  try {
+    const storedHistory = JSON.parse(
+      localStorage.getItem(SEARCH_HISTORY_STORAGE_KEY) || '[]',
+    );
+
+    return Array.isArray(storedHistory)
+      ? storedHistory.filter(item => typeof item === 'string')
+      : [];
+  } catch (error) {
+    console.warn('Unable to read saved search history.', error);
+    return [];
+  }
+}
 
 /**
  * Top bar: page title, debounced text search → `/dashboard?q=…`, optional AI semantic search.
@@ -18,6 +36,7 @@ export default function Navbar({
 }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const searchHistoryId = useId();
   const [failedAvatarUrl, setFailedAvatarUrl] = useState(null);
   const isProfileActive = location.pathname === '/profile';
   const resolvedAvatarUrl = resolveAvatarUrl(user?.avatar);
@@ -29,6 +48,31 @@ export default function Navbar({
     const params = new URLSearchParams(location.search);
     return params.get("q") || params.get("semantic") || "";
   });
+  const [searchHistory, setSearchHistory] = useState(
+    getStoredSearchHistory,
+  );
+
+  const rememberSearchTerm = (term) => {
+    const normalizedTerm = term.trim();
+    if (!normalizedTerm) return;
+
+    const nextHistory = [
+      normalizedTerm,
+      ...searchHistory.filter(
+        item => item.toLowerCase() !== normalizedTerm.toLowerCase(),
+      ),
+    ].slice(0, MAX_SEARCH_HISTORY_ITEMS);
+
+    try {
+      localStorage.setItem(
+        SEARCH_HISTORY_STORAGE_KEY,
+        JSON.stringify(nextHistory),
+      );
+      setSearchHistory(nextHistory);
+    } catch (error) {
+      console.warn('Unable to save search history.', error);
+    }
+  };
 
   // Keep input in sync with URL if it changes externally
   useEffect(() => {
@@ -59,6 +103,7 @@ export default function Navbar({
   const handleSemanticSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim().length >= 3) {
+      rememberSearchTerm(searchTerm);
       navigate(`/dashboard?semantic=${encodeURIComponent(searchTerm)}`);
     }
   };
@@ -66,6 +111,7 @@ export default function Navbar({
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
+      rememberSearchTerm(searchTerm);
       navigate(`/dashboard?q=${encodeURIComponent(searchTerm)}`);
     }
   };
@@ -86,12 +132,21 @@ export default function Navbar({
         <input
           id="search"
           type="text"
+          name="search"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          onBlur={() => rememberSearchTerm(searchTerm)}
           placeholder="Search questions by keyword…"
           className={styles["navbar__search-input"]}
           aria-label="Search questions by keyword"
+          autoComplete="on"
+          list={searchHistoryId}
         />
+        <datalist id={searchHistoryId}>
+          {searchHistory.map(term => (
+            <option key={term} value={term} />
+          ))}
+        </datalist>
         {searchTerm.length >= 3 && (
           <button
             type="button"

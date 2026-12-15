@@ -108,6 +108,7 @@ export const embedTexts = async (texts, taskType = "RETRIEVAL_DOCUMENT") => {
   return vectors;
 };
 
+// ***************************************************************************************
 let rag_prompt =
   "Answer the question using ONLY the numbered context passages. " +
   "Cite the passage after each claim, like [1] or [2]. " +
@@ -159,6 +160,7 @@ export let answerFromRagChunksService = async (query, chunks) => {
     chunksUsed: chunks.map((chunk) => chunk.chunkId),
   };
 };
+//*************************************************************************************************
 
 /**
  * Embeds a single search query for cosine similarity retrieval.

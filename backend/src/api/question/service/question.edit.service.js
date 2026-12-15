@@ -81,6 +81,7 @@ export const updateQuestionService = async ({
   };
 };
 
+/** Delete a question; only its owner or an admin may do so. Returns the deleted question's hash. */
 export const deleteQuestionService = async ({
   questionHash,
   userId,

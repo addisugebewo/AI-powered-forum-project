@@ -213,6 +213,9 @@ export const createQuestionController = async (req, res, next) => {
   }
 };
 
+/** Handle POST /api/questions/:questionHash/vote;
+ *  responds with updated vote counts and the user's vote.
+*/
 export const voteOnQuestionController = async (req, res, next) => {
   try {
     const { questionHash } = req.params;

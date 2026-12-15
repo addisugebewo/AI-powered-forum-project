@@ -17,10 +17,11 @@ import { authenticateUser } from "../../../middleware/authentication.js";
 
 const router = express.Router();
 
+router.use(authenticateUser);
+
 // POST /api/answers
 router.post(
   "/",
-  authenticateUser,
   createAnswerValidation,
   createAnswerController,
 );
@@ -28,14 +29,12 @@ router.post(
 // PUT /api/answers/:id
 router.put(
   "/:id",
-  authenticateUser,
   updateAnswerValidation,
   updateAnswerController,
 );
 
 router.delete(
   "/:id",
-  authenticateUser,
   deleteAnswerValidation,
   deleteAnswerController,
 );
@@ -43,7 +42,6 @@ router.delete(
 // POST /api/answers/:answerId/vote
 router.post(
   "/:answerId/vote",
-  authenticateUser,
   voteValidation,
   voteOnAnswerController,
 );

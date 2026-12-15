@@ -7,10 +7,12 @@ import {
 
 const router = express.Router();
 
+router.use(authenticateUser);
+
 // POST /api/bookmarks (Toggle add/remove)
-router.post("/", authenticateUser, toggleBookmarkController);
+router.post("/", toggleBookmarkController);
 
 // GET /api/bookmarks (Get all user bookmarks)
-router.get("/", authenticateUser, getUserBookmarksController);
+router.get("/", getUserBookmarksController);
 
 export default router;

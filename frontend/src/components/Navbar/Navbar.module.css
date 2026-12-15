@@ -51,6 +51,9 @@
   flex: 1;
   max-width: 36rem;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .navbar__search-icon {
@@ -67,24 +70,23 @@
 }
 
 .navbar__search-input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   background-color: var(--surface-container-low);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   padding-left: 2.5rem;
-  padding-right: 7rem;
+  padding-right: 0.75rem;
   font-size: var(--text-sm);
   transition: var(--transition-base);
   color: var(--text-primary);
 }
 
 .navbar__semantic-button {
-  position: absolute;
-  right: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -296,7 +298,4 @@
     padding: 0.125rem;
   }
 
-  .navbar__search-input {
-    padding-right: 3.5rem;
-  }
 }
