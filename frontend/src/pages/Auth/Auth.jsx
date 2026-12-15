@@ -31,6 +31,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loginFieldsReadOnly, setLoginFieldsReadOnly] = useState(true);
 
   // Error and loading state
   const [error, setError] = useState(null);
@@ -38,6 +39,18 @@ export default function Auth() {
   const [successMessage, setSuccessMessage] = useState(null);
   // The Vite-prefixed variable is intentionally exposed to browser code.
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  const switchAuthMode = () => {
+    setIsLogin((current) => !current);
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setPassword("");
+    setShowPassword(false);
+    setLoginFieldsReadOnly(true);
+    setError(null);
+    setSuccessMessage(null);
+  };
 
   /**
    * Handles the ID token returned by Google after the user picks an account.
@@ -250,11 +263,13 @@ export default function Auth() {
           password,
         });
         setSuccessMessage("Registration successful! Please log in.");
-        // Clear form fields
+        // Keep the new credentials for the login form.
         setFirstName("");
         setLastName("");
-        setEmail("");
-        setPassword("");
+        setEmail(normalizedEmail);
+        setPassword(password);
+        setShowPassword(false);
+        setLoginFieldsReadOnly(true);
         // Automatically switch to login form after 1.5 seconds
         setTimeout(() => {
           setIsLogin(true);
@@ -433,6 +448,9 @@ export default function Auth() {
 
               <form
                 className={styles.auth__form}
+                autoComplete={
+                  isLogin && !isForgotPassword ? "on" : "off"
+                }
                 onSubmit={
                   isForgotPassword ? handleForgotPassword : handleSubmit
                 }
@@ -444,10 +462,13 @@ export default function Auth() {
                         First Name
                       </label>
                       <input
+                        key={isLogin ? "login-first-name" : "signup-first-name"}
                         id="firstName"
+                        name="given-name"
                         type="text"
                         placeholder="First name"
                         className={styles.auth__input}
+                        autoComplete="given-name"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                       />
@@ -458,10 +479,13 @@ export default function Auth() {
                         Last Name
                       </label>
                       <input
+                        key={isLogin ? "login-last-name" : "signup-last-name"}
                         id="lastName"
+                        name="family-name"
                         type="text"
                         placeholder="Last name"
                         className={styles.auth__input}
+                        autoComplete="family-name"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                       />
@@ -474,10 +498,21 @@ export default function Auth() {
                     Email Address
                   </label>
                   <input
+                    key={isLogin ? "login-email" : "signup-email"}
                     id="email"
+                    name={isLogin ? "username" : "signup-email"}
                     type="email"
                     placeholder="Enter your email address"
                     className={styles.auth__input}
+                    autoComplete={
+                      isLogin && !isForgotPassword ? "username" : "off"
+                    }
+                    readOnly={
+                      isLogin &&
+                      !isForgotPassword &&
+                      loginFieldsReadOnly
+                    }
+                    onFocus={() => setLoginFieldsReadOnly(false)}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -505,10 +540,21 @@ export default function Auth() {
                     </div>
                     <div className={styles.auth__passwordWrap}>
                       <input
+                        key={isLogin ? "login-password" : "signup-password"}
                         id="password"
+                        name={isLogin ? "password" : "signup-password"}
                         type={showPassword ? "text" : "password"}
                         placeholder="••••••••"
                         className={`${styles.auth__input} ${styles.auth__inputPassword}`}
+                        autoComplete={
+                          isLogin ? "current-password" : "new-password"
+                        }
+                        readOnly={
+                          isLogin &&
+                          !isForgotPassword &&
+                          loginFieldsReadOnly
+                        }
+                        onFocus={() => setLoginFieldsReadOnly(false)}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                       />
@@ -596,6 +642,7 @@ export default function Auth() {
                         type="button"
                         onClick={() => {
                           setIsForgotPassword(false);
+                          setLoginFieldsReadOnly(true);
                           setError(null);
                           setSuccessMessage(null);
                         }}
@@ -612,9 +659,7 @@ export default function Auth() {
                       <button
                         type="button"
                         onClick={() => {
-                          setIsLogin(!isLogin);
-                          setError(null);
-                          setSuccessMessage(null);
+                          switchAuthMode();
                         }}
                         className={styles.auth__formFooterLink}
                       >

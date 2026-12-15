@@ -11,7 +11,9 @@ import {
   parseEmbedding,
 } from "../../question/service/vector.service.js";
 
-
+// ***************************************************************************
+                          // RAG DOCUMENT UPLOAD
+// ***************************************************************************
 /**
  * Reads a positive integer from an environment variable.
  *
@@ -350,7 +352,9 @@ export const createDocumentFromUploadService = async (userId, file) => {
   );
   return rows[0];
 };
-
+// ***************************************************************************
+                          // RAG DOCUMENT UPLOAD   END
+// ***************************************************************************
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BACKEND_ROOT = path.resolve(__dirname, "../../../../");
@@ -442,6 +446,9 @@ export const buildPdfFileName = (title) => {
  * @param {number} userId
  * @returns {Promise<{ id: number }>}
  */
+
+// ***************************************************************************************
+
 export const deleteDocumentService = async (documentId, userId) => {
   // 1. Find the document and verify ownership
   const documents = await safeExecute(
@@ -502,6 +509,8 @@ export const deleteDocumentService = async (documentId, userId) => {
   };
 };
 
+// *******************************************************************************************
+
 let rag_answer_chunks = 5;
 
 export let queryDocumentService = async ({ userId, documentId, query }) => {
@@ -518,6 +527,8 @@ export let queryDocumentService = async ({ userId, documentId, query }) => {
   }));
   return answerFromRagChunksService(query, chunks);
 };
+
+// **********************************************************************************************
 
 const MAX_SEARCH_K = 50;
 
@@ -656,6 +667,7 @@ export const searchInDocumentService = async ({
     results,
   };
 };
+// ********************************************************************************************
 
 /**
  *
@@ -706,6 +718,7 @@ export const getDocumentMetaService = async (userId, documentId) => {
     },
   };
 };
+
 
 /**
  * T-24: List all RAG documents belonging to a user.

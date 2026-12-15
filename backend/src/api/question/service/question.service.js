@@ -142,6 +142,7 @@ export const getQuestionsService = async ({
   };
 };
 
+
 export const getSingleQuestionService = async (
   questionHash,
   userId = 0,
@@ -269,6 +270,14 @@ export const getSingleQuestionService = async (
   };
 };
 
+/**
+ * Cast, change, or remove a user's vote on a question.
+ *
+ * Voting the same value again removes the vote (toggle); voting the opposite
+ * value switches it. Users can't vote on their own question. Returns updated
+ * vote totals and the caller's current vote (1, -1, or 0), and flags the
+ * question for review if it's heavily downvoted.
+ */
 export const voteOnQuestionService = async ({
   questionHash,
   value,

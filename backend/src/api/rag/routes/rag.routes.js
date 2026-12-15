@@ -18,13 +18,16 @@ import {
 } from "../validations/rag.validation.js";
 
 const router = express.Router();
+
+router.use(authenticateUser);
+
 // GET /api/rag/documents
-router.get("/documents", authenticateUser, listDocumentsController);
+router.get("/documents", listDocumentsController);
+
 // POST /api/rag/documents
 // Order matters: auth first (so unauthenticated users never upload), then multer, then the controller
 router.post(
   "/documents",
-  authenticateUser,
   uploadSinglePdf,
   createDocumentController,
 );
@@ -35,10 +38,8 @@ router.post(
 * @access Protected
 
 */
-
 router.get(
   "/documents/:documentId",
-  authenticateUser,
   documentIdParamValidation,
   getDocumentMetaController,
 );
@@ -46,7 +47,6 @@ router.get(
 // GET /api/rag/documents/:documentId/search
 router.get(
   "/documents/:documentId/search",
-  authenticateUser,
   searchDocumentValidation,
   searchInDocumentController,
 );
@@ -54,7 +54,6 @@ router.get(
 // GET /api/rag/documents/:documentId/file
 router.get(
   "/documents/:documentId/file",
-  authenticateUser,
   documentIdParamValidation,
   getDocumentFileController,
 );
@@ -62,14 +61,12 @@ router.get(
 // DELETE /api/rag/documents/:documentId
 router.delete(
   "/documents/:documentId",
-  authenticateUser,
   documentIdParamValidation,
   deleteDocumentController,
 );
 
 router.post(
   "/documents/:documentId/query",
-  authenticateUser,
   documentIdParamValidation,
   queryDocumentBodyValidation,
   queryDocumentController,

@@ -13,9 +13,10 @@ import {
 
 const router = express.Router();
 
+router.use(authenticateUser);
+
 router.get(
   "/flags",
-  authenticateUser,
   requireAdmin,
   listFlagsValidation,
   validationErrorHandler,
@@ -24,7 +25,6 @@ router.get(
 
 router.put(
   "/flags/:flagId",
-  authenticateUser,
   requireAdmin,
   resolveFlagValidation,
   validationErrorHandler,

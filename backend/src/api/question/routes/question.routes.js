@@ -28,6 +28,8 @@ import {
 
 const router = express.Router();
 
+router.use(authenticateUser);
+
 /**
  * T-09: Create Question API
  * @route POST /api/questions
@@ -36,7 +38,6 @@ const router = express.Router();
  */
 router.post(
   "/",
-  authenticateUser,
   createQuestionValidation,
   createQuestionController,
 );
@@ -48,7 +49,6 @@ router.post(
  */
 router.get(
   "/",
-  authenticateUser,
   getQuestionsValidation,
   getQuestionsController,
 );
@@ -61,7 +61,6 @@ router.get(
  */
 router.get(
   "/search",
-  authenticateUser,
   searchQuestionsValidation,
   searchQuestionsSemanticController,
 );
@@ -73,7 +72,6 @@ router.get(
  */
 router.post(
   "/draft-coach",
-  authenticateUser,
   generateQuestionDraftCoachValidation,
   generateQuestionDraftCoachController,
 );
@@ -85,21 +83,18 @@ router.post(
  */
 router.get(
   "/:questionHash/similar",
-  authenticateUser,
   getSimilarQuestionsValidation,
   getSimilarQuestionsController,
 );
 
 router.get(
   "/:questionHash",
-  authenticateUser,
   singleQuestionValidation,
   getSingleQuestionController,
 );
 
 router.post(
   "/:questionHash/vote",
-  authenticateUser,
   voteQuestionValidation,
   voteOnQuestionController,
 );
@@ -112,7 +107,6 @@ router.post(
 */
 router.post(
   '/:questionHash/answer-fit',
-  authenticateUser,
   assessAnswerAgainstQuestionValidation,
   assessAnswerAgainstQuestionController,
 
@@ -125,14 +119,12 @@ router.post(
  */
 router.put(
   "/:questionHash",
-  authenticateUser,
   updateQuestionValidation,
   updateQuestionController,
 );
 
 router.delete(
   "/:questionHash",
-  authenticateUser,
   singleQuestionValidation,
   deleteQuestionController,
 );
