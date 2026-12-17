@@ -7,9 +7,10 @@ export default defineConfig({
   optimizeDeps: {
     include: ['prop-types', 'react-avatar'],
   },
-  preview: {
-    allowedHosts: [
-      'refreshing-mercy-production-edb56198.up.railway.app',
-    ],
-  },
+ preview: {
+  allowedHosts: [
+    'refreshing-mercy-production-edb56198.up.railway.app',
+    'addisu-ai-forum.up.railway.app',
+  ],
+},
 })
