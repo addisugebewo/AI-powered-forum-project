@@ -9,6 +9,7 @@
 
 import { body, param } from "express-validator";
 import { validationErrorHandler } from "../../../middleware/validation-handler.js";
+import { getPasswordPolicyError } from "../../../utils/password-policy.js";
 
 /**
  * Builds a validation chain for trimmed profile name fields (`firstName`, `lastName`).
@@ -95,8 +96,11 @@ export const changePasswordValidation = [
 
   requiredPasswordField("newPassword", "New password")
     .bail()
-    .isLength({ min: 6, max: 128 })
-    .withMessage("New password must be between 6 and 128 characters"),
+    .custom((password) => {
+      const error = getPasswordPolicyError(password);
+      if (error) throw new Error(error);
+      return true;
+    }),
 
   requiredPasswordField("confirmPassword", "Confirm password")
     .bail()

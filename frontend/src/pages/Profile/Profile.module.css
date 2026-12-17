@@ -352,6 +352,31 @@
   background-color: var(--surface);
 }
 
+.profile__passwordStrength {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.profile__passwordStrengthBars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+
+.profile__passwordStrengthBar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-high);
+}
+
+.profile__passwordStrengthBarActive {
+  background: var(--primary);
+}
+
 .profile__formFooter {
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;

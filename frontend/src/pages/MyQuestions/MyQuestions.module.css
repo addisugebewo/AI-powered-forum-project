@@ -170,8 +170,57 @@
 
 /* ---------- Responsive: stack the button under the text on small screens ---------- */
 @media (max-width: 700px) {
+  .page {
+    gap: 16px;
+    padding: 16px 12px;
+  }
+
   .header {
     flex-direction: column;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .newButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .messageBox {
+    max-width: calc(100% - 24px);
+    margin: 16px auto;
+    padding: 28px 16px;
+  }
+
+  .loading {
+    padding: 40px 16px;
+  }
+
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 0;
+    padding: 12px;
+  }
+
+  .pagination span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+
+  .pagination button,
+  .pagination select {
+    width: 100%;
   }
 }
 

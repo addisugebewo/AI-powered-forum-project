@@ -3,6 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Camera, CheckCircle2, AlertCircle, Trash2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { getUserInitials, resolveAvatarUrl } from '../../lib/avatar';
+import {
+  getPasswordPolicyError,
+  getPasswordStrength,
+} from '../../lib/passwordPolicy';
 import { userService } from '../../services/user/user.service';
 import styles from './Profile.module.css';
 
@@ -232,10 +236,11 @@ export default function Profile() {
   const handleChangePassword = async event => {
     event.preventDefault();
 
-    if (newPassword.length < 6) {
+    const passwordError = getPasswordPolicyError(newPassword);
+    if (passwordError) {
       setFeedback({
         type: 'error',
-        message: 'New password must be at least 6 characters.',
+        message: passwordError,
       });
       return;
     }
@@ -531,8 +536,8 @@ export default function Profile() {
                   type="password"
                   value={newPassword}
                   onChange={e => setNewPassword(e.target.value)}
-                  placeholder="Min 6 chars"
-                  minLength={6}
+                  placeholder="Min 8 chars"
+                  minLength={8}
                   maxLength={128}
                   required
                 />
@@ -548,12 +553,35 @@ export default function Profile() {
                   value={confirmPassword}
                   onChange={e => setConfirmPassword(e.target.value)}
                   placeholder="Repeat password"
-                  minLength={6}
+                  minLength={8}
                   maxLength={128}
                   required
                 />
               </div>
             </div>
+            {newPassword && (
+              <div
+                className={styles.profile__passwordStrength}
+                aria-live="polite"
+              >
+                <div className={styles.profile__passwordStrengthBars}>
+                  {[1, 2, 3, 4].map(level => {
+                    const strength = getPasswordStrength(newPassword);
+                    return (
+                      <span
+                        key={level}
+                        className={
+                          level <= strength.score
+                            ? `${styles.profile__passwordStrengthBar} ${styles.profile__passwordStrengthBarActive}`
+                            : styles.profile__passwordStrengthBar
+                        }
+                      />
+                    );
+                  })}
+                </div>
+                <span>{getPasswordStrength(newPassword).label}</span>
+              </div>
+            )}
           </div>
 
           <div className={styles.profile__formFooter}>

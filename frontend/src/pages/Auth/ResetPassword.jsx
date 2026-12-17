@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { authService } from '../../services/auth/auth.service.js';
+import {
+  getPasswordPolicyError,
+  getPasswordStrength,
+} from '../../lib/passwordPolicy';
 import styles from './Auth.module.css';
 
 export default function ResetPassword() {
@@ -23,8 +27,9 @@ export default function ResetPassword() {
       setError('This password reset link is invalid or expired.');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    const passwordError = getPasswordPolicyError(password);
+    if (passwordError) {
+      setError(passwordError);
       return;
     }
     if (password !== confirmPassword) {
@@ -88,7 +93,8 @@ export default function ResetPassword() {
                   id='new-password'
                   type='password'
                   autoComplete='new-password'
-                  minLength={6}
+                  minLength={8}
+                  maxLength={128}
                   required
                   className={styles.auth__input}
                   value={password}
@@ -107,13 +113,38 @@ export default function ResetPassword() {
                   id='confirm-password'
                   type='password'
                   autoComplete='new-password'
-                  minLength={6}
+                  minLength={8}
+                  maxLength={128}
                   required
                   className={styles.auth__input}
                   value={confirmPassword}
                   onChange={event => setConfirmPassword(event.target.value)}
                 />
               </div>
+
+              {password && (
+                <div
+                  className={styles.auth__passwordStrength}
+                  aria-live='polite'
+                >
+                  <div className={styles.auth__passwordStrengthBars}>
+                    {[1, 2, 3, 4].map(level => {
+                      const strength = getPasswordStrength(password);
+                      return (
+                        <span
+                          key={level}
+                          className={
+                            level <= strength.score
+                              ? `${styles.auth__passwordStrengthBar} ${styles.auth__passwordStrengthBarActive}`
+                              : styles.auth__passwordStrengthBar
+                          }
+                        />
+                      );
+                    })}
+                  </div>
+                  <span>{getPasswordStrength(password).label}</span>
+                </div>
+              )}
 
               <button
                 type='submit'

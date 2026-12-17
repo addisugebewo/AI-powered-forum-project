@@ -177,8 +177,8 @@ describe('Profile page', () => {
     fireEvent.change(screen.getByPlaceholderText('••••••••'), {
       target: { value: 'oldpass' },
     });
-    fireEvent.change(screen.getByPlaceholderText('Min 6 chars'), {
-      target: { value: 'newpass1' },
+    fireEvent.change(screen.getByPlaceholderText('Min 8 chars'), {
+      target: { value: 'NewPass1!' },
     });
     fireEvent.change(screen.getByPlaceholderText('Repeat password'), {
       target: { value: 'different' },

@@ -1,5 +1,6 @@
 import { body } from 'express-validator';
 import { validationErrorHandler } from '../../../middleware/validation-handler.js';
+import { getPasswordPolicyError } from '../../../utils/password-policy.js';
 
 // Each body(...) call is middleware that reads req.body.firstName and runs the checks in order. Each .withMessage() attaches an error message to the check just before it.
 //generally we are recording errors
@@ -26,10 +27,14 @@ export const registerValidation = [
     .withMessage('A valid email address is required')
     .normalizeEmail(),
   body('password')
+    .isString()
     .notEmpty()
     .withMessage('Password is required')
-    .isLength({ min: 6 })
-    .withMessage('Password must be at least 6 characters long'),
+    .custom((password) => {
+      const error = getPasswordPolicyError(password);
+      if (error) throw new Error(error);
+      return true;
+    }),
 
   validationErrorHandler,
 ];
@@ -76,7 +81,10 @@ export const resetPasswordValidation = [
   body('password')
     .isString()
     .withMessage('Password is required')
-    .isLength({ min: 6 })
-    .withMessage('Password must be at least 6 characters long'),
+    .custom((password) => {
+      const error = getPasswordPolicyError(password);
+      if (error) throw new Error(error);
+      return true;
+    }),
   validationErrorHandler,
 ];

@@ -1,5 +1,5 @@
 import { safeExecute } from "../../db/config.js";
-import { ForbiddenError } from "../utils/errors/index.js";
+import { NotFoundError } from "../utils/errors/index.js";
 
 export const requireAdmin = async (req, res, next) => {
   try {
@@ -8,7 +8,7 @@ export const requireAdmin = async (req, res, next) => {
       [req.user.id],
     );
     if (!rows.length || rows[0].role !== "admin") {
-      throw new ForbiddenError("Admin access required");
+      throw new NotFoundError("Resource not found");
     }
     next();
   } catch (error) {
