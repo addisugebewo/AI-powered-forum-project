@@ -116,11 +116,11 @@ token so it cannot be used.
 1. The frontend reads the `token` query parameter from `/reset-password`.
 2. The user enters a new password and confirmation password.
 3. The frontend requires:
-   - A password of at least 6 characters.
+   - A password of at least 8 characters with upper/lowercase letters, a number, and a symbol.
    - Matching password and confirmation values.
 4. The backend validates:
    - A 64-character hexadecimal token.
-   - A password of at least 6 characters.
+   - A password of at least 8 characters with upper/lowercase letters, a number, and a symbol.
 5. The backend hashes the raw token with SHA-256.
 6. A database transaction locks and checks a matching token that has not expired.
 7. The user's password hash is updated.
@@ -172,7 +172,7 @@ The forgot-password endpoint requires a valid email address.
 The reset-password endpoint requires:
 
 - `token` to be a 64-character hexadecimal string.
-- `password` to be a string with at least 6 characters.
+- `password` to be a string with at least 8 characters, an uppercase letter, a lowercase letter, a number, and a symbol.
 
 Possible status codes include:
 

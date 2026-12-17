@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import { moderationService } from "../../services/moderation/moderation.service.js";
 import styles from "./AdminModeration.module.css";
@@ -11,6 +11,7 @@ function formatDate(value) {
 }
 
 export default function AdminModeration() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const status =
     searchParams.get("status") === "dismissed" ? "dismissed" : "pending";
@@ -47,9 +48,8 @@ export default function AdminModeration() {
       })
       .catch((requestError) => {
         if (ignore) return;
-        if (requestError.status === 403) {
-          setAccessDenied(true);
-          setFlags([]);
+        if (requestError.status === 403 || requestError.status === 404) {
+          navigate("/404", { replace: true });
         } else {
           setError(requestError.message);
         }

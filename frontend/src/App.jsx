@@ -4,7 +4,7 @@
  * `Layout.jsx` (`getTitle` / `getSubtitle`) so the shell stays in sync.
  */
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext";
 import Layout from "./components/Layout/Layout";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
@@ -20,6 +20,8 @@ import SavedQuestions from "./pages/SavedQuestions/SavedQuestions";
 import RagDocuments from "./pages/RagDocuments/RagDocuments";
 import AdminModeration from "./pages/AdminModeration/AdminModeration";
 import Profile from "./pages/Profile/Profile";
+import AdminRoute from "./components/ProtectedRoute/AdminRoute";
+import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
   return (
@@ -86,7 +88,9 @@ function App() {
               path="/admin/moderation"
               element={
                 <ProtectedRoute>
-                  <AdminModeration />
+                  <AdminRoute>
+                    <AdminModeration />
+                  </AdminRoute>
                 </ProtectedRoute>
               }
             />
@@ -100,8 +104,8 @@ function App() {
             />
           </Route>
 
-          {/* Catch-all redirect */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Catch-all 404 page */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -392,6 +392,32 @@
   outline-offset: 2px;
 }
 
+.auth__passwordStrength {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: -0.25rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.auth__passwordStrengthBars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+
+.auth__passwordStrengthBar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-high);
+}
+
+.auth__passwordStrengthBarActive {
+  background: var(--primary);
+}
+
 /* Button Container */
 .auth__buttonContainer {
   margin-top: 0.5rem;

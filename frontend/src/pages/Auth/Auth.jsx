@@ -15,6 +15,10 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { authService } from '../../services/auth/auth.service.js';
+import {
+  getPasswordPolicyError,
+  getPasswordStrength,
+} from '../../lib/passwordPolicy';
 import styles from './Auth.module.css';
 
 export default function Auth() {
@@ -230,8 +234,9 @@ export default function Auth() {
         setError("Last name must be at least 3 characters long.");
         return;
       }
-      if (password.length < 6) {
-        setError("Password must be at least 6 characters long.");
+      const passwordError = getPasswordPolicyError(password);
+      if (passwordError) {
+        setError(passwordError);
         return;
       }
     }
@@ -545,6 +550,8 @@ export default function Auth() {
                         name={isLogin ? "password" : "signup-password"}
                         type={showPassword ? "text" : "password"}
                         placeholder="••••••••"
+                        minLength={!isLogin ? 8 : undefined}
+                        maxLength={!isLogin ? 128 : undefined}
                         className={`${styles.auth__input} ${styles.auth__inputPassword}`}
                         autoComplete={
                           isLogin ? "current-password" : "new-password"
@@ -574,6 +581,30 @@ export default function Auth() {
                         )}
                       </button>
                     </div>
+                  </div>
+                )}
+
+                {!isLogin && !isForgotPassword && password && (
+                  <div
+                    className={styles.auth__passwordStrength}
+                    aria-live="polite"
+                  >
+                    <div className={styles.auth__passwordStrengthBars}>
+                      {[1, 2, 3, 4].map((level) => {
+                        const strength = getPasswordStrength(password);
+                        return (
+                          <span
+                            key={level}
+                            className={
+                              level <= strength.score
+                                ? `${styles.auth__passwordStrengthBar} ${styles.auth__passwordStrengthBarActive}`
+                                : styles.auth__passwordStrengthBar
+                            }
+                          />
+                        );
+                      })}
+                    </div>
+                    <span>{getPasswordStrength(password).label}</span>
                   </div>
                 )}
 
