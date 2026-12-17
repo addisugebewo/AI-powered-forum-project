@@ -14,6 +14,7 @@ app.use(
       "https://forum.selamkebu.com",
       "http://localhost:5173",
       "https://refreshing-mercy-production-edb56198.up.railway.app",
+      "https://addisu-ai-forum.up.railway.app",
     ],
   }),
 );
