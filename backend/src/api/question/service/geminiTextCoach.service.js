@@ -56,8 +56,15 @@ async function fetchGeminiJsonTextResponse(userPrompt, retries = 2) {
         if (typeof text === "string" && text.trim()) {
           return text;
         }
-      } catch (error) {
-        const isTransient =
+           } catch (error) {
+        console.error("Gemini API diagnostic:", {
+          model,
+          status: error?.status,
+          code: error?.code,
+          message: error?.message,
+        });
+
+        const isTransient  =
           error?.status === 503 ||
           error?.status === 429 ||
           error?.message?.includes("503") ||
